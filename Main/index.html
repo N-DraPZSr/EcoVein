@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,19 +9,17 @@
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/layout.css">
 </head>
+
 <body>
     <header>
         <nav aria-label="Navigasi utama">
             <a href="index.html">EcoVein</a>
 
-            <button type="button" 
-                class="nav-toggle"
-                aria-label="Buka menu navigasi" 
-                aria-expanded="false"
+            <button type="button" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false"
                 aria-controls="menu-utama">
-                Menu 
+                Menu
             </button>
-            
+
             <ul id="menu-utama" class="nav-menu">
                 <li><a href="index.html" aria-current="page">Beranda</a></li>
                 <li><a href="edukasi.html">Edukasi</a></li>
@@ -35,8 +34,10 @@
         <section id="hero">
             <h1>Platform EcoVein</h1>
             <p>Pusat informasi lingkungan dan wadah untuk berkontribusi bagi bumi.</p>
-            <a href="edukasi.html">Pelajari Lingkungan</a>
-            <a href="donasi.html">Mulai Berdonasi</a>
+            <div class="hero-actions">
+                <a href="edukasi.html" class="btn-primary">Pelajari Lingkungan</a>
+                <a href="donasi.html" class="btn-secondary">Mulai Berdonasi</a>
+            </div>
         </section>
 
         <section id="misi">
@@ -95,4 +96,5 @@
         </nav>
     </footer>
 </body>
+
 </html>
