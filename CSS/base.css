@@ -6,3 +6,18 @@
   --bs-link-color:#0B5E50; --bs-link-color-rgb:11,94,80; --bs-link-hover-color:#167966;
   --bs-font-sans-serif:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
 }
+
+.btn-success{--bs-btn-bg:#0B5E50;--bs-btn-border-color:#0B5E50;--bs-btn-hover-bg:#167966;
+    --bs-btn-hover-border-color:#167966;--bs-btn-active-bg:#167966;--bs-btn-active-border-color:#167966;
+    --bs-btn-disabled-bg:#0B5E50;--bs-btn-disabled-border-color:#0B5E50}
+
+.btn-outline-success{--bs-btn-color:#0B5E50;--bs-btn-border-color:#0B5E50;--bs-btn-hover-bg:#0B5E50;
+    --bs-btn-hover-border-color:#0B5E50;--bs-btn-active-bg:#0B5E50;--bs-btn-active-border-color:#0B5E50}
+    
+.bg-success-emphasis{background-color:#167966!important}
+
+.table-success{--bs-table-bg:#E8F5F1;--bs-table-color:#0B5E50}
+
+.bg-light{background-color:#F4FAF8!important}
+
+progress{accent-color:#0B5E50;height:12px}
