@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (list) {
     const li = document.createElement('li'); li.className = 'nav-item d-flex gap-2 align-items-center';
     li.innerHTML = u
-      ? `<a class="btn btn-sm btn-outline-success" href="${u.role === 'admin' ? 'admin/index.html' : 'dashboard.html'}">${EV.esc(u.nama.split(' ')[0])}</a><a class="btn btn-sm btn-success" href="#" id="logout">Keluar</a>`
+      ? `<a class="btn btn-sm btn-outline-success" href="${u.role === 'admin' ? '../Admin/index_admin.html' : 'dashboard.html'}">${EV.esc(u.nama.split(' ')[0])}</a><a class="btn btn-sm btn-success" href="#" id="logout">Keluar</a>`
       : `<a class="btn btn-sm btn-outline-success" href="login.html">Login</a><a class="btn btn-sm btn-success" href="register.html">Daftar</a>`;
     list.append(li);
     const lo = li.querySelector('#logout'); if (lo) lo.addEventListener('click', e => { e.preventDefault(); EV.logout(); });
