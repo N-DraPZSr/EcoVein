@@ -1,6 +1,6 @@
 /* EcoVein - autentikasi & penyimpanan data (localStorage, simulasi tanpa backend) */
 const EV = (() => {
-  const KEY = 'ecovein_db', SES = 'ecovein_session';
+  const KEY = 'ecovein_db', SES = 'ecovein_session', ADMIN_REGISTRATION_CODE = 'Aku Cinta Admin';
   const seed = () => ({
     users: [{ id: 1, nama: 'Admin EcoVein', email: 'admin@ecovein.id', hp: '', pass: 'admin123', role: 'admin' }],
     donasi: [], relawan: [],
@@ -21,12 +21,12 @@ const EV = (() => {
   const rupiah = n => 'Rp ' + Number(n).toLocaleString('id-ID');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  function register({ nama, email, hp, pass, pass2 }) {
+  function register({ nama, email, hp, pass, pass2 }, role = 'user') {
     const d = db();
     if (pass.length < 6) return 'Kata sandi minimal 6 karakter.';
     if (pass !== pass2) return 'Konfirmasi kata sandi tidak sama.';
     if (d.users.some(u => u.email.toLowerCase() === email.toLowerCase())) return 'Email sudah terdaftar.';
-    d.users.push({ id: nextId(d.users), nama, email, hp, pass, role: 'user' }); save(d);
+    d.users.push({ id: nextId(d.users), nama, email, hp, pass, role }); save(d);
   }
   function login(email, pass, role) {
     const u = db().users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.pass === pass);
@@ -60,10 +60,20 @@ const EV = (() => {
     bindForm('form-login', d => { const r = login(d.email, d.pass, 'user'); return typeof r === 'string' ? r : { redirect: r.role === 'admin' ? root() + 'Admin/index.html' : 'dashboard.html' }; });
     bindForm('form-admin-login', d => { const r = login(d.email, d.pass, 'admin'); return typeof r === 'string' ? r : { redirect: 'index.html' }; });
     bindForm('form-register', d => register(d) || { redirect: 'login.html?baru=1' });
+    bindForm('form-admin-register', d => {
+      if (d.kode.trim() !== ADMIN_REGISTRATION_CODE) return 'Kode pendaftaran admin tidak valid.';
+      return register(d, 'admin') || { redirect: 'login.html?baru=1' };
+    });
     const t = document.getElementById('toggle-pass');
     if (t) t.addEventListener('click', () => { const p = document.getElementById('pass'); p.type = p.type === 'password' ? 'text' : 'password'; });
-    if (/baru=1/.test(location.search) && document.getElementById('form-login')) {
-      const m = document.querySelector('#form-login .msg'); m.textContent = 'Akun berhasil dibuat. Silakan masuk.'; m.hidden = false;
+    if (/baru=1/.test(location.search)) {
+      const form = document.getElementById('form-login') || document.getElementById('form-admin-login');
+      const m = form && form.querySelector('.msg');
+      if (m) {
+        m.className = 'msg alert alert-success';
+        m.textContent = 'Akun berhasil dibuat. Silakan masuk.';
+        m.hidden = false;
+      }
     }
   });
   return { db, save, nextId, user, login, logout, guard, rupiah, esc, root };
