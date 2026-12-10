@@ -37,13 +37,13 @@ const EV = (() => {
   const logout = () => {
     localStorage.removeItem(SES);
     location.href = document.body.dataset.page?.startsWith('admin')
-      ? root() + 'Admin/login_admin.html'
+      ? root() + 'Admin/login.html'
       : root() + 'Main/login.html';
   };
   // Lindungi halaman: redirect ke login jika belum masuk (F-11)
   function guard(role) {
     const u = user();
-    if (!u || (role === 'admin' && u.role !== 'admin')) location.replace(root() + (role === 'admin' ? 'Admin/login_admin.html' : 'Main/login.html'));
+    if (!u || (role === 'admin' && u.role !== 'admin')) location.replace(root() + (role === 'admin' ? 'Admin/login.html' : 'Main/login.html'));
     return u;
   }
   function bindForm(id, fn) {
@@ -57,8 +57,8 @@ const EV = (() => {
     });
   }
   document.addEventListener('DOMContentLoaded', () => {
-    bindForm('form-login', d => { const r = login(d.email, d.pass, 'user'); return typeof r === 'string' ? r : { redirect: r.role === 'admin' ? root() + 'Admin/index_admin.html' : 'dashboard.html' }; });
-    bindForm('form-admin-login', d => { const r = login(d.email, d.pass, 'admin'); return typeof r === 'string' ? r : { redirect: 'index_admin.html' }; });
+    bindForm('form-login', d => { const r = login(d.email, d.pass, 'user'); return typeof r === 'string' ? r : { redirect: r.role === 'admin' ? root() + 'Admin/index.html' : 'dashboard.html' }; });
+    bindForm('form-admin-login', d => { const r = login(d.email, d.pass, 'admin'); return typeof r === 'string' ? r : { redirect: 'index.html' }; });
     bindForm('form-register', d => register(d) || { redirect: 'login.html?baru=1' });
     const t = document.getElementById('toggle-pass');
     if (t) t.addEventListener('click', () => { const p = document.getElementById('pass'); p.type = p.type === 'password' ? 'text' : 'password'; });
