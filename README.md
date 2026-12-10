@@ -13,8 +13,8 @@ Platform website peduli lingkungan yang berfungsi sebagai pusat informasi dan ed
 | Ahmad Husein | 2507431079 | pengembang dan perancang bagian admin & 5 management views |
 | Frytsar Oriscky Nurrachman | 2507431041 | Analis & pengelola konten, Penguji & dokumentator |
 | Narindra Panji Dwitama | 2507431045 | Analis & pengelola konten, Perancang HTML, Perancang & Pengembang CSS dan Main.js |
-| Rama Jundi Andela | 2507431046 | Perancang & pengembang HTML, Penguji & dokumentator |
-| Sigit Ariyanto | 2507431015 | Perancang & pengembang HTML, Pengembang CSS |
+| Rama Jundi Andela | 2507431046 | Perancang & pengembang HTML, Pengembang CSS |
+| Sigit Ariyanto | 2507431015 | Perancang & pengembang HTML, Penguji & dokumentator |
 | Izzan Zhillan Irham | 2507431049 | Perancang HTML, Perancang JS, Penguji |
 
 ---
@@ -33,7 +33,8 @@ Platform website peduli lingkungan yang berfungsi sebagai pusat informasi dan ed
 | Halaman | File | Akses | Deskripsi |
 |---|---|---|---|
 | Beranda | `index.html` | Publik | Hero section, ringkasan misi, CTA menuju halaman lain |
-| Edukasi | `edukasi.html` | Publik | Konten informasi lingkungan dalam empat topik utama |
+| Edukasi | `edukasi.html` | Publik | Konten informasi lingkungan |
+| Artikel | `edukasi_artikel.html` | Publik | Konten informasi lingkungan dalam empat topik utama |
 | Transparansi | `transparansi.html` | Publik | Dashboard transparansi: laporan dana dan dokumentasi kegiatan |
 | Register | `register.html` | Publik | Formulir pembuatan akun pengguna baru |
 | Login | `login.html` | Publik | Formulir masuk untuk pengguna terdaftar |
@@ -49,6 +50,7 @@ Platform website peduli lingkungan yang berfungsi sebagai pusat informasi dan ed
 EcoVein/
 ├── index.html
 ├── edukasi.html
+├── edukasi_artikel.html
 ├── donasi.html
 ├── relawan.html
 ├── transparansi.html
