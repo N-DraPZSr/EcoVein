@@ -12,7 +12,7 @@ Platform website peduli lingkungan yang berfungsi sebagai pusat informasi dan ed
 |---|---|---|
 | Ahmad Husein | 2507431079 | pengembang dan perancang bagian admin & 5 management views |
 | Frytsar Oriscky Nurrachman | 2507431041 | Analis & pengelola konten, Penguji & dokumentator |
-| Narindra Panji Dwitama | 2507431045 | Analis & pengelola konten, Perancang HTML, Perancang & Pengembang CSS |
+| Narindra Panji Dwitama | 2507431045 | Analis & pengelola konten, Perancang HTML, Perancang & Pengembang CSS dan Main.js |
 | Rama Jundi Andela | 2507431046 | Perancang & pengembang HTML, Penguji & dokumentator |
 | Sigit Ariyanto | 2507431015 | Perancang & pengembang HTML, Pengembang CSS |
 | Izzan Zhillan Irham | 2507431049 | Perancang HTML, Perancang JS, Penguji |
