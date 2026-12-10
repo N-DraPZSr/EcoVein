@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!u) { p.innerHTML = 'Silakan <a href="login.html">login</a> atau <a href="register.html">daftar</a> terlebih dahulu untuk mengisi formulir ini.'; return; }
     p.outerHTML = html;
   };
-  const msg = '<p class="alert alert-success" hidden></p>';
+  const msg = '<p class="msg alert alert-success" hidden role="status"></p>';
   const donasi = document.getElementById('donasi');
   if (donasi) {
     gate(donasi, `<form id="form-donasi" class="d-grid gap-3"><label class="form-label">Program<select class="form-select mt-1" name="program"><option>Rehabilitasi Hutan</option><option>Pengelolaan Sampah</option><option>Pendidikan Lingkungan</option></select></label>

@@ -22,6 +22,24 @@ document.addEventListener('DOMContentLoaded', () => {
       const mine = db.donasi.filter(d => d.userId === u.id), rel = db.relawan.filter(r => r.userId === u.id);
       el.innerHTML = `<div class="row g-3 mb-4">${stat('Total Donasi', EV.rupiah(mine.reduce((s, x) => s + x.jumlah, 0)))}${stat('Kegiatan Relawan', rel.length)}${stat('Artikel Dibaca', 0)}</div>
         <div class="card card-body mb-4"><h2>Aktivitas Terbaru</h2>${table(['Tanggal', 'Aktivitas', 'Detail'], [...mine.map(d => `<tr><td>${d.tanggal}</td><td>Donasi</td><td>${EV.esc(d.program)} - ${EV.rupiah(d.jumlah)}</td></tr>`), ...rel.map(r => `<tr><td>${r.tanggal}</td><td>Relawan</td><td>${EV.esc(r.program)} ${badge(r.status)}</td></tr>`)].join(''))}</div>`;
+    } else if (page === 'user-donasi') {
+      const mine = db.donasi.filter(d => d.userId === u.id).slice().sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+      const total = mine.reduce((sum, d) => sum + d.jumlah, 0);
+      const programs = new Set(mine.map(d => d.program)).size;
+      const rows = mine.map(d => `<tr><td>${EV.esc(d.tanggal)}</td><td>${EV.esc(d.program)}</td><td>${EV.rupiah(d.jumlah)}</td><td>${EV.esc(d.pesan || 'Tidak ada catatan')}</td><td><span class="badge text-bg-success">Tersimpan lokal</span></td></tr>`).join('');
+      el.innerHTML = `<div class="row g-3 mb-4">${stat('Total Donasi', EV.rupiah(total))}${stat('Transaksi', mine.length)}${stat('Program Didukung', programs)}</div>
+        <div class="card card-body mb-4"><h2>Riwayat Donasi</h2><p class="text-secondary">Riwayat ini berisi donasi yang tersimpan di browser ini.</p>${table(['Tanggal', 'Program', 'Jumlah', 'Catatan', 'Status'], rows)}</div>
+        ${mine.length ? '' : '<div class="alert alert-success" role="status">Belum ada donasi tersimpan. Pilih program dan kirim donasi untuk melihat riwayatnya di sini.</div>'}
+        <a class="btn btn-success" href="donasi.html">Lihat Program Donasi</a>`;
+    } else if (page === 'user-relawan') {
+      const mine = db.relawan.filter(r => r.userId === u.id).slice().sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+      const confirmed = mine.filter(r => r.status === 'Dikonfirmasi').length;
+      const pending = mine.filter(r => r.status === 'Menunggu').length;
+      const rows = mine.map(r => `<tr><td>${EV.esc(r.tanggal)}</td><td>${EV.esc(r.program)}</td><td>${EV.esc(r.kota || '-')}</td><td>${badge(r.status)}</td><td>${EV.esc(r.alasan || '-')}</td></tr>`).join('');
+      el.innerHTML = `<div class="row g-3 mb-4">${stat('Total Pendaftaran', mine.length)}${stat('Menunggu Konfirmasi', pending)}${stat('Dikonfirmasi', confirmed)}</div>
+        <div class="card card-body mb-4"><h2>Riwayat Relawan</h2><p class="text-secondary">Status akan diperbarui setelah admin meninjau pendaftaran.</p>${table(['Tanggal', 'Program', 'Kota', 'Status', 'Alasan Bergabung'], rows)}</div>
+        ${mine.length ? '' : '<div class="alert alert-success" role="status">Belum ada pendaftaran relawan. Jelajahi program dan kirim formulir untuk memulai.</div>'}
+        <a class="btn btn-success" href="relawan.html#pendaftaran">Lihat Program Relawan</a>`;
     } else if (page === 'admin-index') {
       const ms = months(6), tot = ms.map(d => db.donasi.filter(x => x.tanggal.slice(0, 7) === d.toISOString().slice(0, 7)).reduce((s, x) => s + x.jumlah, 0)), max = Math.max(...tot, 1);
       el.innerHTML = `<div class="row g-3 mb-4">${stat('Total Pengguna', db.users.length)}${stat('Total Donasi', EV.rupiah(db.donasi.reduce((s, x) => s + x.jumlah, 0)))}${stat('Total Relawan', db.relawan.length)}${stat('Konten Publikasi', db.konten.filter(k => k.status === 'Publikasi').length)}</div>
