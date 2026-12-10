@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judul Artikel - EcoVein</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../CSS/base.css">
+    <link rel="stylesheet" href="../CSS/components.css">
+    <link rel="stylesheet" href="../CSS/layout.css">
+    <style>
+        .breadcrumb-item + .breadcrumb-item::before { content: ">"; }
+        .article-thumb { width: 96px; min-width: 96px; aspect-ratio: 4/3; object-fit: cover; }
+        .share-btn { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 600; }
+        .sidebar-sticky { position: sticky; top: 90px; }
+        @media (max-width: 991.98px) { .sidebar-sticky { position: static; } }
+    </style>
+</head>
+<body data-root="../">
+<header>
+    <nav class="navbar navbar-expand-md bg-white border-bottom sticky-top" aria-label="Navigasi utama">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-success" href="index.html">EcoVein</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Buka menu navigasi"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="edukasi.html" aria-current="page">Edukasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="donasi.html">Donasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="relawan.html">Relawan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transparansi.html">Transparansi</a></li>
+                    <li class="nav-item ms-md-2"><a class="btn btn-outline-success btn-sm" href="login.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb small mb-3">
+            <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Beranda</a></li>
+            <li class="breadcrumb-item"><a href="edukasi.html" class="text-decoration-none">Edukasi</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Zero Waste Lifestyle</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <!-- Artikel utama -->
+        <article class="col-lg-8">
+            <h1 class="fw-bold text-success mb-2">Hidup Lebih Ramah Lingkungan dengan Zero Waste</h1>
+            <p class="small text-secondary mb-4">
+                <span>Kategori: Zero Waste</span>
+                <span class="mx-2">&middot;</span>
+                <time datetime="2026-12-01">1 Desember 2026</time>
+            </p>
+
+            <img src="../Assets/Image/edukasi-zero-waste.jpg"
+                 class="img-fluid rounded-3 w-100 object-fit-cover mb-4"
+                 style="aspect-ratio:16/9"
+                 alt="Ilustrasi Zero Waste Lifestyle">
+
+            <div class="fs-6 lh-lg">
+                <p>
+                    Zero waste adalah gaya hidup yang berupaya meminimalkan sampah yang dibuang ke lingkungan.
+                    Prinsipnya sederhana: mengurangi penggunaan barang sekali pakai, memakai ulang apa yang masih
+                    bisa dipakai, dan memilah sisanya agar bisa didaur ulang atau dikomposkan.
+                </p>
+                <p>
+                    Indonesia menghasilkan jutaan ton sampah setiap tahun, dan sebagian besar masih berakhir di
+                    tempat pembuangan akhir. Karena itu, perubahan kecil di rumah tangga dapat memberi dampak
+                    yang cukup besar jika dilakukan secara konsisten.
+                </p>
+
+                <h2 class="h4 text-success mt-5 mb-3">Langkah Sederhana untuk Memulai</h2>
+                <p>
+                    Mulailah dari hal yang paling sering Anda lakukan. Bawa tas belanja dan wadah sendiri saat
+                    membeli makanan, pilih air minum isi ulang, dan siapkan botol serta kotak makan yang bisa
+                    digunakan berulang kali. Kebiasaan ini tidak membutuhkan biaya besar, tetapi dampaknya terasa
+                    dari waktu ke waktu.
+                </p>
+                <p>
+                    Untuk sampah dapur, pisahkan sisa makanan organik untuk dijadikan kompos. Sampah anorganik
+                    seperti kertas, plastik, dan kaca sebaiknya dibersihkan dan dipilah sebelum diserahkan ke bank
+                    sampah atau pengepul terdekat.
+                </p>
+
+                <h2 class="h4 text-success mt-5 mb-3">Mengurangi Produk Sekali Pakai</h2>
+                <p>
+                    Sedotan plastik, tisu basah, dan kemasan kecil adalah contoh produk sekali pakai yang sering
+                    tidak disadari. Mengganti barang-barang ini dengan alternatif yang dapat digunakan ulang
+                    adalah cara efektif untuk mengurangi timbunan sampah harian.
+                </p>
+                <p>
+                    Mulailah dengan satu atau dua kebiasaan baru, lalu tambahkan secara bertahap. Gaya hidup
+                    zero waste bukan tentang kesempurnaan, melainkan tentang kemajuan yang konsisten.
+                </p>
+            </div>
+
+            <!-- Bagikan -->
+            <div class="border-top border-bottom py-3 mt-5 d-flex flex-wrap align-items-center gap-2">
+                <span class="fw-semibold me-2">Bagikan:</span>
+                <a href="#" class="btn btn-outline-success rounded-circle share-btn" aria-label="Bagikan ke WhatsApp">WA</a>
+                <a href="#" class="btn btn-outline-success rounded-circle share-btn" aria-label="Bagikan ke Facebook">FB</a>
+                <a href="#" class="btn btn-outline-success rounded-circle share-btn" aria-label="Bagikan ke X">X</a>
+            </div>
+        </article>
+
+        <!-- Sidebar: Artikel Lainnya -->
+        <aside class="col-lg-4">
+            <div class="sidebar-sticky">
+                <h2 class="h5 text-success mb-3">Artikel Lainnya</h2>
+                <ul class="list-unstyled d-grid gap-3 mb-0">
+                    <li>
+                        <a href="#" class="d-flex gap-3 text-decoration-none text-body align-items-center">
+                            <img src="../Assets/Image/edukasi-waste-mgmt.png" class="article-thumb rounded-2" alt="">
+                            <span class="fw-semibold">Pengelolaan dan Daur Ulang Sampah</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="d-flex gap-3 text-decoration-none text-body align-items-center">
+                            <img src="../Assets/Image/konservasialam.jpeg" class="article-thumb rounded-2" alt="">
+                            <span class="fw-semibold">Pelestarian Flora dan Fauna</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="d-flex gap-3 text-decoration-none text-body align-items-center">
+                            <img src="../Assets/Image/perubahaniklim.jpeg" class="article-thumb rounded-2" alt="">
+                            <span class="fw-semibold">Pemanasan Global dan Emisi Karbon</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="d-flex gap-3 text-decoration-none text-body align-items-center">
+                            <img src="../Assets/Image/sampah1.webp" class="article-thumb rounded-2" alt="">
+                            <span class="fw-semibold">Sampah di Lingkungan Perairan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="d-flex gap-3 text-decoration-none text-body align-items-center">
+                            <img src="../Assets/Image/hari bumi.webp" class="article-thumb rounded-2" alt="">
+                            <span class="fw-semibold">Kampanye Mengurangi Plastik</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="d-flex gap-3 text-decoration-none text-body align-items-center">
+                            <img src="../Assets/Image/OIP.webp" class="article-thumb rounded-2" alt="">
+                            <span class="fw-semibold">Menjaga Hutan dan Pegunungan</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="bg-success text-white py-4 mt-5 text-center">
+    <div class="container">
+        <a class="text-white fw-bold text-decoration-none" href="index.html">EcoVein</a>
+        <nav aria-label="Menu footer" class="my-2 d-flex flex-wrap gap-3 justify-content-center small">
+            <a class="text-white" href="index.html">Beranda</a>
+            <a class="text-white" href="edukasi.html">Edukasi</a>
+            <a class="text-white" href="donasi.html">Donasi</a>
+            <a class="text-white" href="relawan.html">Relawan</a>
+            <a class="text-white" href="transparansi.html">Transparansi</a>
+        </nav>
+        <nav aria-label="Media sosial" class="d-flex gap-3 justify-content-center">
+            <a class="text-white" href="#">Facebook</a>
+            <a class="text-white" href="#">Instagram</a>
+            <a class="text-white" href="#">YouTube</a>
+        </nav>
+        <p class="mb-0 mt-2"><small>&copy; 2026 EcoVein. Semua hak dilindungi.</small></p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../JS/auth.js"></script>
+<script src="../JS/main.js"></script>
+</body>
+</html>
